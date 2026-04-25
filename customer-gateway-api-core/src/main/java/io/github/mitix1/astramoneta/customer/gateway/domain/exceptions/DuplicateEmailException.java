@@ -1,0 +1,8 @@
+package io.github.mitix1.astramoneta.customer.gateway.domain.exceptions;
+
+public class DuplicateEmailException extends RuntimeException {
+
+  public DuplicateEmailException(String email) {
+    super("A user with email " + email + " already exists");
+  }
+}
