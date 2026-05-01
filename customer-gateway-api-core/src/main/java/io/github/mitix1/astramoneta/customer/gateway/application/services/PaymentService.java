@@ -9,6 +9,7 @@ import io.github.mitix1.astramoneta.customer.gateway.domain.models.Payment;
 import io.github.mitix1.astramoneta.customer.gateway.ports.inbound.CreatePaymentUseCase;
 import io.github.mitix1.astramoneta.customer.gateway.ports.inbound.GetPaymentUseCase;
 import io.github.mitix1.astramoneta.customer.gateway.ports.inbound.GetPaymentsUseCase;
+import io.github.mitix1.astramoneta.customer.gateway.ports.outbound.PaymentEventPublisher;
 import io.github.mitix1.astramoneta.customer.gateway.ports.outbound.PaymentRepository;
 import io.github.mitix1.astramoneta.customer.gateway.ports.outbound.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -20,12 +21,7 @@ public class PaymentService implements CreatePaymentUseCase, GetPaymentUseCase, 
 
   private final PaymentRepository paymentRepository;
   private final UserRepository userRepository;
-
-  @Override
-  public Payment getById(UUID id) {
-    return paymentRepository.findById(id)
-        .orElseThrow(() -> new PaymentNotFoundException(id));
-  }
+  private final PaymentEventPublisher paymentEventPublisher;
 
   @Override
   public Payment create(CreatePaymentCommand command) {
@@ -44,7 +40,17 @@ public class PaymentService implements CreatePaymentUseCase, GetPaymentUseCase, 
         command.description()
     );
 
-    return paymentRepository.save(payment);
+    Payment savedPayment = paymentRepository.save(payment);
+
+    paymentEventPublisher.publishPaymentCreated(savedPayment);
+
+    return savedPayment;
+  }
+
+  @Override
+  public Payment getById(UUID id) {
+    return paymentRepository.findById(id)
+        .orElseThrow(() -> new PaymentNotFoundException(id));
   }
 
   @Override
