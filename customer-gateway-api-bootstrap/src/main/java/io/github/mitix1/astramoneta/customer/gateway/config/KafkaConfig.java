@@ -1,6 +1,8 @@
 package io.github.mitix1.astramoneta.customer.gateway.config;
 
+import io.github.mitix1.astramoneta.customer.gateway.kafka.AccountCreatedEventSerializer;
 import io.github.mitix1.astramoneta.customer.gateway.kafka.PaymentCreatedEventSerializer;
+import io.github.mitix1.astramoneta.events.accounts.AccountCreatedEvent;
 import io.github.mitix1.astramoneta.events.payments.PaymentCreatedEvent;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
@@ -35,5 +37,21 @@ public class KafkaConfig {
       ProducerFactory<String, PaymentCreatedEvent> producerFactory
   ) {
     return new KafkaTemplate<>(producerFactory);
+  }
+
+  @Bean
+  public ProducerFactory<String, AccountCreatedEvent> accountProducerFactory() {
+    Map<String, Object> config = new HashMap<>();
+    config.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
+    config.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
+    config.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, AccountCreatedEventSerializer.class);
+    return new DefaultKafkaProducerFactory<>(config);
+  }
+
+  @Bean
+  public KafkaTemplate<String, AccountCreatedEvent> accountKafkaTemplate(
+      ProducerFactory<String, AccountCreatedEvent> accountProducerFactory
+  ) {
+    return new KafkaTemplate<>(accountProducerFactory);
   }
 }

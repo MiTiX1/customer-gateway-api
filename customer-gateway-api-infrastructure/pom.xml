@@ -25,9 +25,9 @@
         </dependency>
 
         <dependency>
-            <groupId>io.github.mitix1.astramoneta.events</groupId>
-            <artifactId>astramoneta-events</artifactId>
-            <version>1.0.0</version>
+            <groupId>io.github.mitix1.astramoneta.commons</groupId>
+            <artifactId>astramoneta-commons</artifactId>
+            <version>1.1.0</version>
         </dependency>
 
         <dependency>
@@ -54,6 +54,11 @@
         <dependency>
             <groupId>org.springframework.kafka</groupId>
             <artifactId>spring-kafka</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
         </dependency>
 
         <dependency>

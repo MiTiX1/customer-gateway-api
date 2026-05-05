@@ -1,5 +1,6 @@
 package io.github.mitix1.astramoneta.customer.gateway.domain.models;
 
+import io.github.mitix1.astramoneta.domains.PaymentStatus;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
