@@ -24,6 +24,12 @@
             <artifactId>lombok</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>io.github.mitix1.astramoneta.commons</groupId>
+            <artifactId>astramoneta-commons</artifactId>
+            <version>1.1.0</version>
+        </dependency>
+
 
         <dependency>
             <groupId>org.junit.jupiter</groupId>

@@ -1,6 +1,6 @@
 package io.github.mitix1.astramoneta.customer.gateway.persistence.payments;
 
-import io.github.mitix1.astramoneta.customer.gateway.domain.models.PaymentStatus;
+import io.github.mitix1.astramoneta.domains.PaymentStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
